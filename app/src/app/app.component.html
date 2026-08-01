@@ -1,0 +1,139 @@
+<div class="email-dashboard">
+  <div class="animated-background"></div>
+  <header class="toolbar">
+    <h1>✦ Email Agent — AI Triage</h1>
+    <div class="toolbar-actions">
+      <button *ngIf="loggedIn" class="btn btn-white" (click)="fetchProcessedEmails()" [disabled]="loading">
+        {{ loading ? 'Loading…' : 'Refresh' }}
+      </button>
+      <button *ngIf="loggedIn" class="btn btn-white" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Login screen when not logged in -->
+    <div *ngIf="!loggedIn" class="login-screen">
+      <div class="login-glow"></div>
+      <h2>Welcome to Email Agent</h2>
+      <p>Your AI-powered inbox analyst. Sign in to intelligently triage and prioritize your emails.</p>
+      <button class="btn btn-primary login-btn" (click)="login()">🚀 Login with Gmail</button>
+    </div>
+
+    <!-- Email dashboard when logged in -->
+    <ng-container *ngIf="loggedIn">
+      <div class="filter-bar">
+        <label>
+          Show emails from:
+          <select [(ngModel)]="timeRange" (change)="onTimeRangeChange()">
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 3 months</option>
+            <option value="180">Last 6 months</option>
+            <option value="365">Last 1 year</option>
+          </select>
+        </label>
+        <label>
+          Priority:
+          <select [(ngModel)]="priorityFilter">
+            <option value="ALL">All</option>
+            <option value="P1">P1</option>
+            <option value="P2">P2</option>
+            <option value="P3">P3</option>
+            <option value="P4">P4</option>
+          </select>
+        </label>
+        <label>
+          Search:
+          <input
+            class="filter-input"
+            type="text"
+            [(ngModel)]="searchTerm"
+            placeholder="Title or summary"
+          />
+        </label>
+        <label class="live-toggle">
+          <input type="checkbox" [(ngModel)]="autoRefresh" (change)="onAutoRefreshToggle()" />
+          Live mode
+        </label>
+        <label *ngIf="autoRefresh">
+          Every:
+          <select [(ngModel)]="autoRefreshSeconds" (change)="onAutoRefreshRateChange()">
+            <option [value]="15">15s</option>
+            <option [value]="30">30s</option>
+            <option [value]="60">60s</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" (click)="fetchProcessedEmails()" [disabled]="loading">
+          {{ loading ? 'Loading…' : 'Fetch Emails' }}
+        </button>
+      </div>
+
+      <div class="live-status" *ngIf="loggedIn">
+        <span class="live-dot" [class.live-off]="!autoRefresh"></span>
+        <span *ngIf="autoRefresh">Next sync in {{ nextRefreshInSeconds }}s</span>
+        <span *ngIf="!autoRefresh">Live mode paused</span>
+        <span class="status-sep">•</span>
+        <span *ngIf="lastUpdatedAt">Last updated {{ lastUpdatedAt | date:'mediumTime' }}</span>
+        <span *ngIf="!lastUpdatedAt">Waiting for first sync</span>
+      </div>
+
+      <p *ngIf="error" class="error-msg">{{ error }}</p>
+      <div *ngIf="loading" class="loading-msg">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Analyzing emails with AI…</div>
+        <button class="btn btn-stop" (click)="cancelFetch()">Stop</button>
+      </div>
+
+      <div *ngIf="!loading && emails.length === 0 && !error" class="empty-msg">
+        No emails found.
+      </div>
+
+      <ng-container *ngIf="!loading && emails.length > 0">
+      <div class="summary-bar">
+        <span class="count">{{ filteredEmails.length }} shown / {{ emails.length }} processed</span>
+        <div class="download-actions">
+          <button class="btn btn-primary" (click)="downloadCsv()">⬇ Download CSV</button>
+          <button class="btn btn-primary" (click)="downloadDocx()">⬇ Download DOCX</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>Date</th>
+              <th>Title</th>
+              <th>Summary</th>
+              <th>Importance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let email of filteredEmails; let i = index" [style.animation-delay.ms]="i * 50">
+              <td>
+                <span class="priority-badge" [style.background]="priorityColor(email.priority)">
+                  {{ email.priority }}
+                </span>
+              </td>
+              <td class="cell-date">{{ email.date }}</td>
+              <td class="cell-title">{{ email.title }}</td>
+              <td class="cell-summary" [title]="email.summary">{{ email.summary }}</td>
+              <td class="cell-bar">
+                <div class="importance-bar-track">
+                  <div
+                    class="importance-bar-fill"
+                    [style.width.%]="importancePercent(email.score)"
+                    [style.background]="priorityColor(email.priority)"
+                  ></div>
+                </div>
+                <span class="bar-pct">{{ importancePercent(email.score) }}%</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="filteredEmails.length === 0" class="empty-msg">No emails match your live filters.</div>
+    </ng-container>
+    </ng-container>
+  </main>
+</div>

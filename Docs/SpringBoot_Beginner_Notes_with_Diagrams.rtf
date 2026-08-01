@@ -1,0 +1,160 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Segoe UI;}{\f1 Consolas;}}
+{\colortbl ;\red31\green78\blue120;\red17\green17\blue17;\red91\green91\blue91;}
+\paperw12240\paperh15840\margl1260\margr1260\margt1100\margb1100
+
+\pard\qc\b\fs54\cf1 Spring Boot Notes\par
+\pard\qc\b0\fs30\cf3 Beginner Software Engineer Edition\par
+\pard\qc\fs24\cf3 With diagrams and figures\par
+\pard\sa300\par
+
+\pard\b\fs34\cf1 1. What is Spring Boot?\par
+\pard\b0\fs24\cf2 Spring Boot is a Java framework that helps you build backend applications quickly using sensible defaults.\par
+\pard\fs24\cf2 It reduces manual configuration and lets you focus on APIs, business logic, and data access.\par
+\pard\li420\fs23\cf2 - Embedded web server (Tomcat/Jetty) to run apps directly\par
+\pard\li420\fs23\cf2 - Auto-configuration based on dependencies\par
+\pard\li420\fs23\cf2 - Starter dependencies for common features\par
+\pard\li420\fs23\cf2 - Production-ready tools: health, metrics, external config\par
+\pard\sa180\par
+
+\pard\b\fs34\cf1 2. Core building blocks\par
+\pard\li420\fs23\cf2 - Main class: annotation SpringBootApplication\par
+\pard\li420\fs23\cf2 - Controller layer: annotation RestController\par
+\pard\li420\fs23\cf2 - Service layer: annotation Service\par
+\pard\li420\fs23\cf2 - Repository layer: annotation Repository and JpaRepository\par
+\pard\li420\fs23\cf2 - Config files: application.properties and profile-specific files\par
+\pard\sa180\par
+
+\pard\b\fs34\cf1 3. Beginner architecture view\par
+\pard\qc\i\fs21\cf3 Figure 1: Layered architecture\par
+\pard\sa80\par
+\pard\f1\fs20\cf2 +----------------------------+\par
+\pard\f1\fs20\cf2 |       Client / Postman     |\par
+\pard\f1\fs20\cf2 +-------------+--------------+\par
+\pard\f1\fs20\cf2               | HTTP\par
+\pard\f1\fs20\cf2               v\par
+\pard\f1\fs20\cf2 +----------------------------+\par
+\pard\f1\fs20\cf2 |  Controller (REST API)     |\par
+\pard\f1\fs20\cf2 +-------------+--------------+\par
+\pard\f1\fs20\cf2               | method call\par
+\pard\f1\fs20\cf2               v\par
+\pard\f1\fs20\cf2 +----------------------------+\par
+\pard\f1\fs20\cf2 |    Service (Business)      |\par
+\pard\f1\fs20\cf2 +-------------+--------------+\par
+\pard\f1\fs20\cf2               | DB operations\par
+\pard\f1\fs20\cf2               v\par
+\pard\f1\fs20\cf2 +----------------------------+\par
+\pard\f1\fs20\cf2 | Repository + JPA/Hibernate |\par
+\pard\f1\fs20\cf2 +-------------+--------------+\par
+\pard\f1\fs20\cf2               | SQL\par
+\pard\f1\fs20\cf2               v\par
+\pard\f1\fs20\cf2 +----------------------------+\par
+\pard\f1\fs20\cf2 |      MySQL / PostgreSQL    |\par
+\pard\f1\fs20\cf2 +----------------------------+\par
+\pard\sa180\par
+
+\pard\qc\i\fs21\cf3 Figure 2: Request-response lifecycle\par
+\pard\sa80\par
+\pard\f1\fs20\cf2 Client request\par
+\pard\f1\fs20\cf2    |\par
+\pard\f1\fs20\cf2    v\par
+\pard\f1\fs20\cf2 DispatcherServlet\par
+\pard\f1\fs20\cf2    |\par
+\pard\f1\fs20\cf2    +--> Controller -> Service -> Repository -> Database\par
+\pard\f1\fs20\cf2    |\par
+\pard\f1\fs20\cf2    +<-------------------- JSON response ------------------+\par
+\pard\sa180\par
+
+\pard\b\fs34\cf1 4. Environment setup\par
+\pard\li420\fs23\cf2 1. Install Java 17 or later\par
+\pard\li420\fs23\cf2 2. Install Maven (or use Gradle)\par
+\pard\li420\fs23\cf2 3. Create project from start.spring.io\par
+\pard\li420\fs23\cf2 4. Add dependencies: Spring Web, Spring Data JPA, Lombok, DB driver\par
+\pard\li420\fs23\cf2 5. Open in IDE and run main application class\par
+\pard\sa180\par
+
+\pard\qc\i\fs21\cf3 Figure 3: Typical project structure\par
+\pard\sa80\par
+\pard\f1\fs20\cf2 src/main/java/com/example/demo\par
+\pard\f1\fs20\cf2 |-- DemoApplication.java\par
+\pard\f1\fs20\cf2 |-- controller\par
+\pard\f1\fs20\cf2 |   |-- UserController.java\par
+\pard\f1\fs20\cf2 |-- service\par
+\pard\f1\fs20\cf2 |   |-- UserService.java\par
+\pard\f1\fs20\cf2 |-- repository\par
+\pard\f1\fs20\cf2 |   |-- UserRepository.java\par
+\pard\f1\fs20\cf2 |-- entity\par
+\pard\f1\fs20\cf2 |   |-- User.java\par
+\pard\f1\fs20\cf2 |-- dto\par
+\pard\f1\fs20\cf2     |-- UserResponse.java\par
+\pard\sa180\par
+
+\pard\b\fs34\cf1 5. Build your first REST API\par
+\pard\li420\fs23\cf2 - Create entity class (User)\par
+\pard\li420\fs23\cf2 - Create repository interface extending JpaRepository\par
+\pard\li420\fs23\cf2 - Create service for business logic\par
+\pard\li420\fs23\cf2 - Create controller for endpoints\par
+\pard\li420\fs23\cf2 - Test with Postman\par
+\pard\sa80\par
+\pard\fs23\cf2 Common endpoint examples:\par
+\pard\li420\f1\fs20\cf2 GET    /api/users\par
+\pard\li420\f1\fs20\cf2 GET    /api/users/id\par
+\pard\li420\f1\fs20\cf2 POST   /api/users\par
+\pard\li420\f1\fs20\cf2 PUT    /api/users/id\par
+\pard\li420\f1\fs20\cf2 DELETE /api/users/id\par
+\pard\sa180\par
+
+\pard\b\fs34\cf1 6. Configuration and profiles\par
+\pard\li420\fs23\cf2 - application.properties for common settings\par
+\pard\li420\fs23\cf2 - application-dev.properties for local development\par
+\pard\li420\fs23\cf2 - application-prod.properties for production\par
+\pard\li420\fs23\cf2 - Activate profile using spring.profiles.active\par
+\pard\sa100\par
+\pard\qc\i\fs21\cf3 Figure 4: Configuration priority (high to low)\par
+\pard\sa80\par
+\pard\f1\fs20\cf2 Command line args\par
+\pard\f1\fs20\cf2    > Environment variables\par
+\pard\f1\fs20\cf2    > application-profile.properties\par
+\pard\f1\fs20\cf2    > application.properties\par
+\pard\sa180\par
+
+\pard\b\fs34\cf1 7. Validation and error handling\par
+\pard\li420\fs23\cf2 - Use annotation Valid in request DTOs\par
+\pard\li420\fs23\cf2 - Use ControllerAdvice for global exception handling\par
+\pard\li420\fs23\cf2 - Return consistent error format: code, message, timestamp\par
+\pard\li420\fs23\cf2 - Do not expose stack traces in production responses\par
+\pard\sa180\par
+
+\pard\b\fs34\cf1 8. Security basics\par
+\pard\li420\fs23\cf2 - Add Spring Security dependency\par
+\pard\li420\fs23\cf2 - Start with role-based endpoint protection\par
+\pard\li420\fs23\cf2 - Use JWT for stateless APIs\par
+\pard\li420\fs23\cf2 - Keep secrets in environment variables, not source code\par
+\pard\sa180\par
+
+\pard\b\fs34\cf1 9. Testing strategy\par
+\pard\li420\fs23\cf2 - Unit tests for service layer with JUnit and Mockito\par
+\pard\li420\fs23\cf2 - Integration tests for endpoints with SpringBootTest\par
+\pard\li420\fs23\cf2 - Use H2 or test containers for DB testing\par
+\pard\li420\fs23\cf2 - Cover both success and failure scenarios\par
+\pard\sa180\par
+
+\pard\b\fs34\cf1 10. Deployment checklist\par
+\pard\li420\fs23\cf2 - Set production profile and secure DB credentials\par
+\pard\li420\fs23\cf2 - Enable Actuator health endpoints\par
+\pard\li420\fs23\cf2 - Configure logging levels and request timeouts\par
+\pard\li420\fs23\cf2 - Build docker image for cloud deployment\par
+\pard\li420\fs23\cf2 - Monitor latency, errors, CPU, and memory after release\par
+\pard\sa200\par
+
+\pard\b\fs34\cf1 Quick 30-day learning roadmap\par
+\pard\li420\fs23\cf2 Week 1: Spring Boot basics and CRUD API\par
+\pard\li420\fs23\cf2 Week 2: JPA relationships and validation\par
+\pard\li420\fs23\cf2 Week 3: Security with JWT and roles\par
+\pard\li420\fs23\cf2 Week 4: Testing and deployment\par
+\pard\sa220\par
+
+\pard\b\fs30\cf1 Final note\par
+\pard\b0\fs24\cf2 Learn Spring Boot by building small projects repeatedly. Keep clean layer boundaries and write tests early.\par
+\pard\fs24\cf2 This document is designed as a practical beginner reference for real backend work.\par
+}
