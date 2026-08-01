@@ -5,7 +5,6 @@ const { GEMINI, PRIORITIES, PRIORITY_BANDS } = require("../utils/constants");
 const { buildEmailTriagePrompt } = require("../utils/promptBuilder");
 const { parseAndValidateAiResponse } = require("../utils/parser");
 const { retry } = require("../utils/retry");
-const { GeminiError } = require("../utils/errors");
 const { logger } = require("../utils/logger");
 const metrics = require("../utils/metrics");
 
