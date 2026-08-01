@@ -34,7 +34,7 @@
     "rate-limit-redis": "^4.3.1",
     "redis": "^4.7.0",
     "swagger-jsdoc": "^6.2.8",
-    "swagger-ui-express": "^4.6.3",
+    "swagger-ui-express": "^5.0.1",
     "zod": "^4.1.5"
   },
   "overrides": {
