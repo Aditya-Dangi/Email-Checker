@@ -26,7 +26,7 @@
     "express-rate-limit": "^7.4.1",
     "express-session": "^1.18.1",
     "helmet": "^7.1.0",
-    "opossum": "^8.5.0",
+    "opossum": "^10.0.0",
     "p-limit": "^3.1.0",
     "pino": "^9.11.0",
     "pino-http": "^10.5.0",
